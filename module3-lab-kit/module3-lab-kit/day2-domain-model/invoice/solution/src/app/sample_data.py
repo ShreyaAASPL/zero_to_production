@@ -16,3 +16,4 @@ ROWS = [
 
 # The right answers, used by check_models.py
 EXPECTED = {'valid': 5, 'errors': 3, 'counts': {'exception': 2, 'matched': 1, 'open': 2}, 'attention': ['INV-003', 'INV-005'], 'total': 4660.74, 'bad_ids': ['INV-006', 'INV-007', 'INV-008']}
+print(f"Sample data for {APP}: {len(ROWS)} rows, {EXPECTED['valid']} valid, {EXPECTED['errors']} errors")

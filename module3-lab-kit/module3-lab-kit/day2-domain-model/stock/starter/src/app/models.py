@@ -17,21 +17,29 @@ ATTENTION_STATUS = "low"
 #   status: str, with the default value "in_stock"
 @dataclass
 class StockItem:
-    pass  # replace this line with the five fields
-
+    sku: str
+    product: str
+    quantity: int
+    last_counted: date
+    status: str = "in_stock"
 
 def parse_record(raw: dict) -> StockItem:
-    """Turn one row of text values into one StockItem. Raise ValueError if anything is wrong."""
-    # TODO 2:
-    #   a) inside try: read sku and product (use .strip()), convert quantity with int(...)
-    #      and last_counted with date.fromisoformat(...)
-    #   b) except KeyError: raise ValueError("missing field ...")
-    #      except ValueError: raise ValueError("bad value ...")
-    #   c) if quantity is negative: raise ValueError
-    #   d) status = raw.get("status", "in_stock").strip().lower();
-    #      if it is not in VALID_STATUSES: raise ValueError
-    #   e) return a StockItem
-    raise NotImplementedError("TODO 2")
+    """Turn one row of text values into one StockItem. Raise ValueError if anything is wrong.
+    try: 
+        sku = raw["sku"]
+        product = raw["product"]
+        quantity = int(raw["quantity"])
+        last_counted = date.fromisoformat(raw["last_counted"])
+        status = raw.get("status", "in_stock")
+    except KeyError as err:
+        raise ValueError(f"Missing field: {err.args[0]}")
+    except ValueError as err:
+        raise ValueError(f"Invalid value: {err}")
+    
+    if quantity < 0:
+        raise ValueError("Quantity cannot be negative")
+    
+    return StockItem(sku=sku, product=product, quantity=quantity, last_counted=last_counted, status=status)
 
 
 def load_all(rows: list[dict]) -> tuple[list[StockItem], list[str]]:

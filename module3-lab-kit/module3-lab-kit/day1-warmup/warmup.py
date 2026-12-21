@@ -5,27 +5,27 @@ Run it after every task: each check turns from TODO to PASS.
 """
 
 # Task 1: a list called prices holding these four numbers: 120.5, 80, 45.25, 300
-prices = ...
+prices = [120.5, 80, 45.25, 300]
 
 # Task 2: the total of prices (use the built-in sum)
-total = ...
+total = sum(prices)
 
 # Task 3: a dict called stock: "pen" -> 40, "paper" -> 500, "stapler" -> 3
-stock = ...
+stock = {"pen": 40, "paper": 500, "stapler": 3}
 
 # Task 4: how many staplers are in stock? Read it from the dict (don't type 3)
-staplers = ...
+staplers = stock["stapler"]
 
 # Task 5: the UNIQUE tags in this list, as a set
 tags_list = ["urgent", "billing", "urgent", "login", "billing"]
-unique_tags = ...
+unique_tags = set(tags_list)
 
 # Task 6: a tuple called point holding 12 and 7, then unpack it into x and y on one line
-point = ...
-x, y = 0, 0   # replace this line: unpack point into x and y
+point = (12, 7)
+x, y = point   # replace this line: unpack point into x and y
 
 # Task 7: True if total is more than 500, otherwise False (use a comparison, not if)
-is_big_order = ...
+is_big_order = total > 500
 
 
 # ---------------- checks: do not edit below this line ----------------
